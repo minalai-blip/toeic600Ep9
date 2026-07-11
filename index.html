@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【EP9】多益600核心單字・打底特訓</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #f39c12; 
+            --blue: #3498db;
+            --success: #2ecc71; 
+            --error: #ff7675;   
+            --bg: #f4f7f9;
+            --grey: #7f8c8d;
+        }
+        body { font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; background: var(--bg); margin: 0; padding: 5px; display: flex; justify-content: center; }
+        .container { background: white; width: 100%; max-width: 500px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; }
+        
+        .banner { width: 100%; height: auto; display: block; transition: 0.2s; }
+        .banner.compact { max-height: 50px; object-fit: cover; }
+
+        .content-padding { padding: 12px 18px; }
+
+        .intro-header h1 { font-size: 1.3rem; color: var(--primary); margin: 0 0 5px 0; }
+        .intro-header p { font-size: 0.9rem; color: #555; margin: 0; font-weight: bold; }
+
+        .header { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: bold; font-size: 0.85rem; color: var(--grey); }
+        .progress-container { width: 100%; background: #eee; height: 5px; border-radius: 3px; margin-bottom: 12px; }
+        .progress-bar { height: 100%; background: var(--blue); width: 0%; transition: 0.4s; }
+        
+        .question-box { min-height: 90px; margin-bottom: 12px; }
+        .type-tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; background: #e8f4fd; color: var(--blue); margin-bottom: 5px; font-weight: bold; }
+        .word { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; line-height: 1.3; }
+        .q-text { font-size: 1.1rem; color: #333; line-height: 1.5; padding: 12px; background: #f9f9f9; border-radius: 8px; border-left: 4px solid #ddd; }
+
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        button { padding: 15px; border: none; border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: bold; color: white; box-shadow: 0 4px 0 rgba(0,0,0,0.1); }
+        .btn-true { background: var(--success); }
+        .btn-false { background: var(--error); }
+        .next-btn { width: 100%; background: var(--primary); margin-top: 10px; display: none; box-shadow: none; }
+        
+        .feedback { display: none; margin-top: 12px; padding: 10px; border-radius: 8px; font-size: 1rem; font-weight: bold; text-align: center; }
+        .correct-bg { background: #d4edda; color: #155724; }
+        .wrong-bg { background: #f8d7da; color: #721c24; }
+
+        /* 結果頁樣式 */
+        .result-screen { display: none; text-align: center; }
+        .final-score { font-size: 2.2rem; color: var(--blue); font-weight: bold; margin-bottom: 8px; }
+        
+        .history-container { background: #f8fafc; padding: 10px; border-radius: 8px; margin-bottom: 10px; text-align: left; border: 1px solid #edf2f7; }
+        .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .history-title { font-size: 0.85rem; font-weight: bold; color: var(--primary); }
+        
+        .clear-btn { 
+            font-size: 0.75rem; color: #e74c3c; cursor: pointer; background: #fff1f0; 
+            border: 1px solid #ffa39e; padding: 3px 8px; border-radius: 6px; 
+            transition: 0.2s; font-weight: bold;
+        }
+
+        .history-item { display: flex; justify-content: space-between; font-size: 0.8rem; color: #666; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+        
+        .review-container { text-align: left; margin-bottom: 12px; max-height: 140px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px; padding: 5px; }
+        .review-item { padding: 5px; border-bottom: 1px solid #f1f1f1; font-size: 0.8rem; display: flex; align-items: flex-start; }
+        .review-icon { margin-right: 6px; flex-shrink: 0; }
+
+        .cta-button { 
+            display: block; width: 100%; padding: 14px; background: var(--secondary); color: white; 
+            text-decoration: none; border-radius: 30px; font-size: 1.1rem; font-weight: bold; 
+            margin: 15px 0 10px 0; box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+            text-align: center; box-sizing: border-box; 
+        }
+        
+        .retry-link { display: inline-block; color: var(--blue); text-decoration: none; font-size: 0.85rem; font-weight: bold; cursor: pointer; margin-bottom: 15px; }
+
+        .footer-upsell { 
+            font-size: 0.75rem; color: #999; line-height: 1.6; border-top: 1px solid #eee; 
+            padding-top: 15px; text-align: center; 
+        }
+        .shopee-link { color: var(--blue); font-weight: bold; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="banner.jpg" id="main-banner" alt="EP9 打底特訓" class="banner"> 
+
+    <div class="content-padding">
+        <div id="intro-area" class="intro-header">
+            <h1>【EP9】核心單字・打底特訓</h1>
+            <p>🔥 直覺 3 秒挑戰。5 題快速上手。🔥</p>
+        </div>
+
+        <div id="quiz-section">
+            <div class="header">
+                <span id="q-count">題目 1 / 5</span>
+                <span id="score-count">得分: 0</span>
+            </div>
+            <div class="progress-container"><div class="progress-bar" id="progress"></div></div>
+            
+            <div class="question-box">
+                <div id="type-tag" class="type-tag">載入中</div>
+                <div id="word" class="word">Word</div>
+                <div id="content" class="q-text">載入中...</div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-true" onclick="handleAnswer(true)">True 正確</button>
+                <button class="btn-false" onclick="handleAnswer(false)">False 錯誤</button>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+            <button id="next-btn" class="next-btn" onclick="nextQuestion()">下一題 →</button>
+        </div>
+
+        <div id="result-section" class="result-screen">
+            <div class="final-score" id="final-score">0 / 100</div>
+            
+            <div class="history-container">
+                <div class="history-header">
+                    <span class="history-title">📈 最近 5 次成績紀錄</span>
+                    <button class="clear-btn" onclick="confirmClear()">清除紀錄</button>
+                </div>
+                <div id="history-list"></div>
+            </div>
+
+            <div class="review-container" id="review-list"></div>
+            
+            <div><span class="retry-link" onclick="initQuiz()">↺ 再練一次這組單字</span></div>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNkem-vuwWTDc5eEfhv4FlqpubNv7dsoY0uFQEcv4c5rCtyg/viewform?usp=header" class="cta-button" target="_blank">前往👉實戰驗收：📝多益模擬題型</a>
+
+            <div class="footer-upsell">
+                💡 這套「直覺單字+實戰刷題」模式很有效吧!完整多益衝刺計畫已在蝦皮上架。<br>
+                <a href="https://shopee.tw/YOUR_LINK" class="shopee-link" target="_blank">點此前往蝦皮賣場看更多</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// EP9 核心資料庫：完全移除首字母提示，改為純挖空
+const rawData = [
+    { type: "單字辨析", word: "business travel <u><b>expenses</b></u>", show: "支出、花費", ans: true, feedback: "expense 是「支出、花費」。" },
+    { type: "句型搭配", word: "expense", show: "business travel ______ / 填入：expenses", ans: true, feedback: "應填入 expenses。" },
+    { type: "單字辨析", word: "<u><b>overseas</b></u> markets", show: "國內的", ans: false, feedback: "overseas 是「海外的」。" },
+    { type: "句型搭配", word: "overseas", show: "______ markets / 填入：overseas", ans: true, feedback: "應填入 overseas。" },
+    { type: "單字辨析", word: "I’m fully <u><b>satisfied</b></u> with the product quality.", show: "感到滿意的", ans: true, feedback: "satisfied 是「感到滿意的」。" },
+    { type: "句型搭配", word: "satisfied", show: "I’m fully ______ with the product quality. / 填入：unable", ans: false, feedback: "應填入 satisfied。" },
+    { type: "單字辨析", word: "Where would the article most likely <u><b>appear</b></u>?", show: "出現", ans: true, feedback: "appear 是「出現」。" },
+    { type: "句型搭配", word: "appear", show: "Where would the article most likely ______? / 填入：appear", ans: true, feedback: "應填入 appear。" },
+    { type: "單字辨析", word: "<u><b>develop</b></u> a new business plan", show: "發展;展開;使進步", ans: true, feedback: "develop 是「發展;展開;使進步」。" },
+    { type: "句型搭配", word: "develop", show: "______ a new business plan / 填入：expand", ans: false, feedback: "應填入 develop。" },
+    { type: "單字辨析", word: "<u><b>improve</b></u> staff communication", show: "降低、減少", ans: false, feedback: "improve 是「改善」。" },
+    { type: "句型搭配", word: "improve", show: "______ staff communication / 填入：improve", ans: true, feedback: "應填入 improve。" },
+    { type: "單字辨析", word: "a <u><b>reasonable</b></u> price", show: "實惠的、合理的", ans: true, feedback: "reasonable 是「(價格)實惠的、合理的」。" },
+    { type: "句型搭配", word: "reasonable", show: "a ______ price / 填入：reasonable", ans: true, feedback: "應填入 reasonable。" },
+    { type: "單字辨析", word: "What is the woman <u><b>unable</b></u> to do?", show: "能夠做到的", ans: false, feedback: "unable 是「做不到的」。" },
+    { type: "句型搭配", word: "unable", show: "What is the woman ______ to do? / 填入：unable", ans: true, feedback: "應填入 unable。" },
+    { type: "單字辨析", word: "The flight was <u><b>delayed</b></u> due to bad weather.", show: "使...延遲、耽擱", ans: true, feedback: "delay 是「使...延遲、耽擱」。" },
+    { type: "句型搭配", word: "delay", show: "The flight was ______ due to bad weather. / 填入：attached", ans: false, feedback: "應填入 delayed。" },
+    { type: "單字辨析", word: "consult a <u><b>legal</b></u> expert", show: "法律上的、合法的", ans: true, feedback: "legal 是「法律上的、合法的」。" },
+    { type: "句型搭配", word: "legal", show: "consult a ______ expert / 填入：legal", ans: true, feedback: "應填入 legal。" },
+    { type: "單字辨析", word: "under the <u><b>regulations</b></u>", show: "規定、規則", ans: true, feedback: "regulation 是「規定、規則」。" },
+    { type: "句型搭配", word: "regulation", show: "under the ______ / 填入：profits", ans: false, feedback: "應填入 regulations。" },
+    { type: "單字辨析", word: "<u><b>expand</b></u> the business overseas", show: "縮減", ans: false, feedback: "expand 是「擴展、拓展」。" },
+    { type: "句型搭配", word: "expand", show: "______ the business overseas / 填入：expand", ans: true, feedback: "應填入 expand。" },
+    { type: "單字辨析", word: "the <u><b>launch</b></u> of a new smartphone", show: "發表、推出、啟動", ans: true, feedback: "launch 是「發表、推出、啟動」。" },
+    { type: "句型搭配", word: "launch", show: "the ______ of a new smartphone / 填入：launch", ans: true, feedback: "應填入 launch。" },
+    { type: "單字辨析", word: "a strong letter of <u><b>recommendation</b></u>", show: "推薦(信)", ans: true, feedback: "recommendation 是「推薦(信)」。" },
+    { type: "句型搭配", word: "recommendation", show: "a strong letter of ______ / 填入：entry", ans: false, feedback: "應填入 recommendation。" },
+    { type: "單字辨析", word: "Please <u><b>direct</b></u> your request to the IT department.", show: "指向;指導;轉交", ans: true, feedback: "direct 是「指向;指導;轉交」。" },
+    { type: "句型搭配", word: "direct", show: "Please ______ your request to the IT department. / 填入：direct", ans: true, feedback: "應填入 direct。" },
+    { type: "單字辨析", word: "increase company <u><b>profits</b></u>", show: "虧損", ans: false, feedback: "profit 是「利潤」。" },
+    { type: "句型搭配", word: "profit", show: "increase company ______ / 填入：profits", ans: true, feedback: "應填入 profits。" },
+    { type: "單字辨析", word: "<u><b>seek</b></u> interns for the summer", show: "尋求", ans: true, feedback: "seek 是「尋求」。" },
+    { type: "句型搭配", word: "seek", show: "______ interns for the summer / 填入：raise", ans: false, feedback: "應填入 seek。" },
+    { type: "單字辨析", word: "the winning <u><b>entry</b></u>", show: "參賽(作品); 入場", ans: true, feedback: "entry 是「參賽(作品); 入場」。" },
+    { type: "句型搭配", word: "entry", show: "the winning ______ / 填入：entry", ans: true, feedback: "應填入 entry。" },
+    { type: "單字辨析", word: "file a <u><b>claim</b></u> for lost luggage", show: "滿意", ans: false, feedback: "claim 是「聲稱權利、索賠」。" },
+    { type: "句型搭配", word: "claim", show: "file a ______ for lost luggage / 填入：claim", ans: true, feedback: "應填入 claim。" },
+    { type: "單字辨析", word: "the maintenance <u><b>crew</b></u>", show: "團隊、組;全體機員", ans: true, feedback: "crew 是「團隊、組;全體機員」。" },
+    { type: "句型搭配", word: "crew", show: "the maintenance ______ / 填入：demand", ans: false, feedback: "應填入 crew。" },
+    { type: "單字辨析", word: "meet customer <u><b>demand</b></u>", show: "需求", ans: true, feedback: "demand 是「需求」。" },
+    { type: "句型搭配", word: "demand", show: "meet customer ______ / 填入：demand", ans: true, feedback: "應填入 demand。" },
+    { type: "單字辨析", word: "monthly sales <u><b>figures</b></u>", show: "數字、數據", ans: true, feedback: "figure 是「數字、數據」。" },
+    { type: "句型搭配", word: "figure", show: "monthly sales ______ / 填入：figures", ans: true, feedback: "應填入 figures。" },
+    { type: "單字辨析", word: "<u><b>raise</b></u> money for a new project", show: "募款;提高", ans: true, feedback: "raise 是「募款;提高」。" },
+    { type: "句型搭配", word: "raise", show: "______ money for a new project / 填入：improve", ans: false, feedback: "應填入 raise。" },
+    { type: "單字辨析", word: "I have <u><b>attached</b></u> my résumé.", show: "附上、附加", ans: true, feedback: "attach 是「附上、附加」。" },
+    { type: "句型搭配", word: "attach", show: "I have ______ my résumé. / 填入：attached", ans: true, feedback: "應填入 attached。" },
+    { type: "單字辨析", word: "<u><b>attract</b></u> new customers through social media", show: "拒絕", ans: false, feedback: "attract 是「吸引」。" },
+    { type: "句型搭配", word: "attract", show: "______ new customers through social media / 填入：attract", ans: true, feedback: "應填入 attract。" }
+];
+
+let questions = [];
+let currentIndex = 0;
+let score = 0;
+let userHistoryList = []; 
+
+function initQuiz() {
+    const shuffled = [...rawData].sort(() => 0.5 - Math.random());
+    questions = shuffled.slice(0, 5);
+    currentIndex = 0; score = 0; userHistoryList = [];
+    document.getElementById('main-banner').classList.remove('compact');
+    document.getElementById('intro-area').style.display = 'block';
+    document.getElementById('quiz-section').style.display = 'block';
+    document.getElementById('result-section').style.display = 'none';
+    document.getElementById('score-count').innerText = "得分: 0";
+    loadQuestion();
+}
+
+function loadQuestion() {
+    const q = questions[currentIndex];
+    document.getElementById('q-count').innerText = `題目 ${currentIndex + 1} / 5`;
+    document.getElementById('progress').style.width = `${((currentIndex + 1) / 5) * 100}%`;
+    document.getElementById('type-tag').innerText = q.type;
+    const wordEl = document.getElementById('word');
+    
+    if (q.type === "句型搭配") {
+        wordEl.style.display = 'none';
+        document.getElementById('content').innerText = q.show;
+    } else {
+        wordEl.style.display = 'block';
+        wordEl.innerHTML = q.word; 
+        document.getElementById('content').innerText = `中文意思：${q.show}`;
+    }
+    
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+    document.querySelectorAll('.btn-group button').forEach(b => b.disabled = false);
+}
+
+function handleAnswer(userAns) {
+    const q = questions[currentIndex];
+    const feedback = document.getElementById('feedback');
+    document.querySelectorAll('.btn-group button').forEach(b => b.disabled = true);
+    feedback.style.display = 'block';
+    const isCorrect = (userAns === q.ans);
+    userHistoryList.push({ word: q.word, isCorrect: isCorrect, feedback: q.feedback });
+    if (isCorrect) {
+        score += 20;
+        feedback.innerText = "✅ " + q.feedback;
+        feedback.className = "feedback correct-bg";
+    } else {
+        feedback.innerText = "❌ " + q.feedback;
+        feedback.className = "feedback wrong-bg";
+    }
+    document.getElementById('score-count').innerText = `得分: ${Math.round(score)}`;
+    document.getElementById('next-btn').style.display = 'block';
+}
+
+function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < 5) loadQuestion(); else showResult();
+}
+
+function showResult() {
+    document.getElementById('main-banner').classList.add('compact');
+    document.getElementById('intro-area').style.display = 'none';
+    document.getElementById('quiz-section').style.display = 'none';
+    document.getElementById('result-section').style.display = 'block';
+    document.getElementById('final-score').innerText = Math.round(score) + " / 100";
+    
+    const now = new Date();
+    const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+    // 使用獨立的 EP9 儲存欄位
+    let history = JSON.parse(localStorage.getItem('toeic_history_ep9')) || [];
+    history.unshift({ score: score, time: timeStr });
+    if(history.length > 5) history.pop();
+    localStorage.setItem('toeic_history_ep9', JSON.stringify(history));
+    renderHistoryList(history);
+
+    document.getElementById('review-list').innerHTML = userHistoryList.map(item => `
+        <div class="review-item">
+            <span class="review-icon">${item.isCorrect ? '✅' : '❌'}</span>
+            <div><b>${item.word || ''}</b> <br> ${item.feedback}</div>
+        </div>
+    `).join('');
+}
+
+function renderHistoryList(history) {
+    const listEl = document.getElementById('history-list');
+    if (!history || history.length === 0) {
+        listEl.innerHTML = '<div style="font-size:0.8rem; color:#999; padding: 5px 0;">尚無紀錄</div>';
+        return;
+    }
+    listEl.innerHTML = history.map(item => `
+        <div class="history-item">
+            <span>時間：${item.time}</span>
+            <b style="color:var(--blue)">${Math.round(item.score)} 分</b>
+        </div>
+    `).join('');
+}
+
+function confirmClear() {
+    if (confirm("確定要清除所有練習紀錄嗎？")) {
+        localStorage.removeItem('toeic_history_ep9');
+        renderHistoryList([]);
+    }
+}
+
+initQuiz();
+</script>
+</body>
+</html>
