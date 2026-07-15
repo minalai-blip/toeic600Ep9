@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>【EP9】多益600核心單字・打底特訓</title>
+    <title>【EP09】多益600核心單字・打底特訓</title>
     <style>
         :root {
             --primary: #2c3e50;
@@ -83,11 +83,11 @@
 <body>
 
 <div class="container">
-    <img src="banner.jpg" id="main-banner" alt="EP9 打底特訓" class="banner"> 
+    <img src="banner.jpg" id="main-banner" alt="EP09 打底特訓" class="banner"> 
 
     <div class="content-padding">
         <div id="intro-area" class="intro-header">
-            <h1>【EP9】基礎打底特訓</h1>
+            <h1>【EP09】基礎打底特訓</h1>
             <p>🔥 直覺 3 秒挑戰。5 題快速上手。🔥</p>
         </div>
 
@@ -128,69 +128,118 @@
             
             <div><span class="retry-link" onclick="initQuiz()">↺ 再練一次這組單字</span></div>
 
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNkem-vuwWTDc5eEfhv4FlqpubNv7dsoY0uFQEcv4c5rCtyg/viewform?usp=header" class="cta-button" target="_blank">前往👉實戰驗收：📝多益模擬題型</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNkem-vuwWTDc5eEfhv4FlqpubNv7dsoY0uFQEcv4c5rCtyg/viewform?usp=header" class="cta-button" target="_blank">前往👉下一關:中階情境演練</a>
 
             <div class="footer-upsell">
-                💡 這套「直覺單字+實戰刷題」模式很有效吧!完整多益衝刺計畫已在蝦皮上架。<br>
-                <a href="https://shopee.tw/YOUR_LINK" class="shopee-link" target="_blank">點此前往蝦皮賣場看更多</a>
+                這套「單字直覺」練習模式很有效吧!完整多益衝刺計畫已上架。<br>
+                <a href="https://shopee.tw/YOUR_LINK" class="shopee-link" target="_blank">點此前往看更多</a>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-// EP9 核心資料庫：完全移除首字母提示，改為純挖空
+// EP09 核心資料庫 (201 - 225 共 25 字，完美分配 T/F 與交叉干擾設計)
 const rawData = [
-    { type: "單字辨析", word: "business travel <u><b>expenses</b></u>", show: "支出、花費", ans: true, feedback: "expense 是「支出、花費」。" },
-    { type: "句型搭配", word: "expense", show: "business travel ______ / 填入：expenses", ans: true, feedback: "應填入 expenses。" },
-    { type: "單字辨析", word: "<u><b>overseas</b></u> markets", show: "國內的", ans: false, feedback: "overseas 是「海外的」。" },
-    { type: "句型搭配", word: "overseas", show: "______ markets / 填入：overseas", ans: true, feedback: "應填入 overseas。" },
-    { type: "單字辨析", word: "I’m fully <u><b>satisfied</b></u> with the product quality.", show: "感到滿意的", ans: true, feedback: "satisfied 是「感到滿意的」。" },
-    { type: "句型搭配", word: "satisfied", show: "I’m fully ______ with the product quality. / 填入：unable", ans: false, feedback: "應填入 satisfied。" },
-    { type: "單字辨析", word: "Where would the article most likely <u><b>appear</b></u>?", show: "出現", ans: true, feedback: "appear 是「出現」。" },
-    { type: "句型搭配", word: "appear", show: "Where would the article most likely ______? / 填入：appear", ans: true, feedback: "應填入 appear。" },
-    { type: "單字辨析", word: "<u><b>develop</b></u> a new business plan", show: "發展;展開;使進步", ans: true, feedback: "develop 是「發展;展開;使進步」。" },
-    { type: "句型搭配", word: "develop", show: "______ a new business plan / 填入：expand", ans: false, feedback: "應填入 develop。" },
-    { type: "單字辨析", word: "<u><b>improve</b></u> staff communication", show: "降低、減少", ans: false, feedback: "improve 是「改善」。" },
-    { type: "句型搭配", word: "improve", show: "______ staff communication / 填入：improve", ans: true, feedback: "應填入 improve。" },
-    { type: "單字辨析", word: "a <u><b>reasonable</b></u> price", show: "實惠的、合理的", ans: true, feedback: "reasonable 是「(價格)實惠的、合理的」。" },
-    { type: "句型搭配", word: "reasonable", show: "a ______ price / 填入：reasonable", ans: true, feedback: "應填入 reasonable。" },
-    { type: "單字辨析", word: "What is the woman <u><b>unable</b></u> to do?", show: "能夠做到的", ans: false, feedback: "unable 是「做不到的」。" },
-    { type: "句型搭配", word: "unable", show: "What is the woman ______ to do? / 填入：unable", ans: true, feedback: "應填入 unable。" },
-    { type: "單字辨析", word: "The flight was <u><b>delayed</b></u> due to bad weather.", show: "使...延遲、耽擱", ans: true, feedback: "delay 是「使...延遲、耽擱」。" },
-    { type: "句型搭配", word: "delay", show: "The flight was ______ due to bad weather. / 填入：attached", ans: false, feedback: "應填入 delayed。" },
-    { type: "單字辨析", word: "consult a <u><b>legal</b></u> expert", show: "法律上的、合法的", ans: true, feedback: "legal 是「法律上的、合法的」。" },
-    { type: "句型搭配", word: "legal", show: "consult a ______ expert / 填入：legal", ans: true, feedback: "應填入 legal。" },
-    { type: "單字辨析", word: "under the <u><b>regulations</b></u>", show: "規定、規則", ans: true, feedback: "regulation 是「規定、規則」。" },
-    { type: "句型搭配", word: "regulation", show: "under the ______ / 填入：profits", ans: false, feedback: "應填入 regulations。" },
-    { type: "單字辨析", word: "<u><b>expand</b></u> the business overseas", show: "縮減", ans: false, feedback: "expand 是「擴展、拓展」。" },
-    { type: "句型搭配", word: "expand", show: "______ the business overseas / 填入：expand", ans: true, feedback: "應填入 expand。" },
-    { type: "單字辨析", word: "the <u><b>launch</b></u> of a new smartphone", show: "發表、推出、啟動", ans: true, feedback: "launch 是「發表、推出、啟動」。" },
-    { type: "句型搭配", word: "launch", show: "the ______ of a new smartphone / 填入：launch", ans: true, feedback: "應填入 launch。" },
-    { type: "單字辨析", word: "a strong letter of <u><b>recommendation</b></u>", show: "推薦(信)", ans: true, feedback: "recommendation 是「推薦(信)」。" },
-    { type: "句型搭配", word: "recommendation", show: "a strong letter of ______ / 填入：entry", ans: false, feedback: "應填入 recommendation。" },
-    { type: "單字辨析", word: "Please <u><b>direct</b></u> your request to the IT department.", show: "指向;指導;轉交", ans: true, feedback: "direct 是「指向;指導;轉交」。" },
-    { type: "句型搭配", word: "direct", show: "Please ______ your request to the IT department. / 填入：direct", ans: true, feedback: "應填入 direct。" },
-    { type: "單字辨析", word: "increase company <u><b>profits</b></u>", show: "虧損", ans: false, feedback: "profit 是「利潤」。" },
-    { type: "句型搭配", word: "profit", show: "increase company ______ / 填入：profits", ans: true, feedback: "應填入 profits。" },
-    { type: "單字辨析", word: "<u><b>seek</b></u> interns for the summer", show: "尋求", ans: true, feedback: "seek 是「尋求」。" },
-    { type: "句型搭配", word: "seek", show: "______ interns for the summer / 填入：raise", ans: false, feedback: "應填入 seek。" },
-    { type: "單字辨析", word: "the winning <u><b>entry</b></u>", show: "參賽(作品); 入場", ans: true, feedback: "entry 是「參賽(作品); 入場」。" },
-    { type: "句型搭配", word: "entry", show: "the winning ______ / 填入：entry", ans: true, feedback: "應填入 entry。" },
-    { type: "單字辨析", word: "file a <u><b>claim</b></u> for lost luggage", show: "滿意", ans: false, feedback: "claim 是「聲稱權利、索賠」。" },
-    { type: "句型搭配", word: "claim", show: "file a ______ for lost luggage / 填入：claim", ans: true, feedback: "應填入 claim。" },
-    { type: "單字辨析", word: "the maintenance <u><b>crew</b></u>", show: "團隊、組;全體機員", ans: true, feedback: "crew 是「團隊、組;全體機員」。" },
-    { type: "句型搭配", word: "crew", show: "the maintenance ______ / 填入：demand", ans: false, feedback: "應填入 crew。" },
-    { type: "單字辨析", word: "meet customer <u><b>demand</b></u>", show: "需求", ans: true, feedback: "demand 是「需求」。" },
-    { type: "句型搭配", word: "demand", show: "meet customer ______ / 填入：demand", ans: true, feedback: "應填入 demand。" },
-    { type: "單字辨析", word: "monthly sales <u><b>figures</b></u>", show: "數字、數據", ans: true, feedback: "figure 是「數字、數據」。" },
-    { type: "句型搭配", word: "figure", show: "monthly sales ______ / 填入：figures", ans: true, feedback: "應填入 figures。" },
-    { type: "單字辨析", word: "<u><b>raise</b></u> money for a new project", show: "募款;提高", ans: true, feedback: "raise 是「募款;提高」。" },
-    { type: "句型搭配", word: "raise", show: "______ money for a new project / 填入：improve", ans: false, feedback: "應填入 raise。" },
-    { type: "單字辨析", word: "I have <u><b>attached</b></u> my résumé.", show: "附上、附加", ans: true, feedback: "attach 是「附上、附加」。" },
-    { type: "句型搭配", word: "attach", show: "I have ______ my résumé. / 填入：attached", ans: true, feedback: "應填入 attached。" },
-    { type: "單字辨析", word: "<u><b>attract</b></u> new customers through social media", show: "拒絕", ans: false, feedback: "attract 是「吸引」。" },
-    { type: "句型搭配", word: "attract", show: "______ new customers through social media / 填入：attract", ans: true, feedback: "應填入 attract。" }
+    // 201. expense (辨析: True / 句型: False)
+    { id: "expense", type: "單字辨析", word: "business travel <u><b>expenses</b></u>", show: "支出、花費", ans: true, feedback: "expense 是名詞「支出、花費」。" },
+    { id: "expense", type: "句型搭配", show: "business travel ______ / 填入：satisfied", ans: false, feedback: "應填入 expenses。" },
+
+    // 202. overseas (辨析: False / 句型: True)
+    { id: "overseas", type: "單字辨析", word: "<u><b>overseas</b></u> markets", show: "感到滿意的", ans: false, feedback: "overseas 是形容詞「海外的」。" },
+    { id: "overseas", type: "句型搭配", show: "______ markets / 填入：overseas", ans: true, feedback: "應填入 overseas。" },
+
+    // 203. satisfied (辨析: True / 句型: False)
+    { id: "satisfied", type: "單字辨析", word: "I’m fully <u><b>satisfied</b></u> with the product quality.", show: "感到滿意的", ans: true, feedback: "satisfied 是形容詞「感到滿意的」。" },
+    { id: "satisfied", type: "句型搭配", show: "I’m fully ______ with the product quality. / 填入：appear", ans: false, feedback: "應填入 satisfied。" },
+
+    // 204. appear (辨析: False / 句型: True)
+    { id: "appear", type: "單字辨析", word: "Where would the article most likely <u><b>appear</b></u>?", show: "發展;展開", ans: false, feedback: "appear 是動詞「出現」。" },
+    { id: "appear", type: "句型搭配", show: "Where would the article most likely ______? / 填入：appear", ans: true, feedback: "應填入 appear。" },
+
+    // 205. develop (辨析: True / 句型: False)
+    { id: "develop", type: "單字辨析", word: "<u><b>develop</b></u> a new business plan", show: "發展;展開", ans: true, feedback: "develop 是動詞「發展;展開;使(技術)進步」。" },
+    { id: "develop", type: "句型搭配", show: "______ a new business plan / 填入：legal", ans: false, feedback: "應填入 develop。" },
+
+    // 206. improve (辨析: False / 句型: True)
+    { id: "improve", type: "單字辨析", word: "<u><b>improve</b></u> staff communication", show: "(價格)實惠的", ans: false, feedback: "improve 是動詞「改善」。" },
+    { id: "improve", type: "句型搭配", show: "______ staff communication / 填入：improve", ans: true, feedback: "應填入 improve。" },
+
+    // 207. reasonable (辨析: True / 句型: False)
+    { id: "reasonable", type: "單字辨析", word: "a <u><b>reasonable</b></u> price", show: "(價格)實惠的、合理的", ans: true, feedback: "reasonable 是形容詞「(價格)實惠的、合理的」。" },
+    { id: "reasonable", type: "句型搭配", show: "a ______ price / 填入：unable", ans: false, feedback: "應填入 reasonable。" },
+
+    // 208. unable (辨析: False / 句型: True)
+    { id: "unable", type: "單字辨析", word: "What is the woman <u><b>unable</b></u> to do?", show: "延遲、耽擱", ans: false, feedback: "unable 是形容詞「做不到的」。" },
+    { id: "unable", type: "句型搭配", show: "What is the woman ______ to do? / 填入：unable", ans: true, feedback: "應填入 unable。" },
+
+    // 209. delay (辨析: True / 句型: False)
+    { id: "delay", type: "單字辨析", word: "The flight was <u><b>delayed</b></u> due to bad weather.", show: "使...延遲、耽擱", ans: true, feedback: "delay 是動詞「使...延遲、耽擱」。" },
+    { id: "delay", type: "句型搭配", show: "The flight was ______ due to bad weather. / 填入：regulation", ans: false, feedback: "應填入 delayed。" },
+
+    // 210. legal (辨析: False / 句型: True)
+    { id: "legal", type: "單字辨析", word: "consult a <u><b>legal</b></u> expert", show: "規定、規則", ans: false, feedback: "legal 是形容詞「法律上的、合法的」。" },
+    { id: "legal", type: "句型搭配", show: "consult a ______ expert / 填入：legal", ans: true, feedback: "應填入 legal。" },
+
+    // 211. regulation (辨析: True / 句型: False)
+    { id: "regulation", type: "單字辨析", word: "under the <u><b>regulations</b></u>", show: "規定、規則", ans: true, feedback: "regulation 是名詞「規定、規則」。" },
+    { id: "regulation", type: "句型搭配", show: "under the ______ / 填入：expand", ans: false, feedback: "應填入 regulations。" },
+
+    // 212. expand (辨析: False / 句型: True)
+    { id: "expand", type: "單字辨析", word: "<u><b>expand</b></u> the business overseas", show: "發表、推出", ans: false, feedback: "expand 是動詞「擴展」。" },
+    { id: "expand", type: "句型搭配", show: "______ the business overseas / 填入：expand", ans: true, feedback: "應填入 expand。" },
+
+    // 213. launch (辨析: True / 句型: False)
+    { id: "launch", type: "單字辨析", word: "the <u><b>launch</b></u> of a new smartphone", show: "發表、推出、啟動", ans: true, feedback: "launch 是名詞「發表、推出、啟動」。" },
+    { id: "launch", type: "句型搭配", show: "the ______ of a new smartphone / 填入：reasonable", ans: false, feedback: "應填入 launch。" },
+
+    // 214. recommendation (辨析: False / 句型: True)
+    { id: "recommendation", type: "單字辨析", word: "a strong letter of <u><b>recommendation</b></u>", show: "指向、指導", ans: false, feedback: "recommendation 是名詞「推薦(信)」。" },
+    { id: "recommendation", type: "句型搭配", show: "a strong letter of ______ / 填入：recommendation", ans: true, feedback: "應填入 recommendation。" },
+
+    // 215. direct (辨析: True / 句型: False)
+    { id: "direct", type: "單字辨析", word: "Please <u><b>direct</b></u> your request to the IT department.", show: "指向;指導", ans: true, feedback: "direct 是動詞「指向;指導」。" },
+    { id: "direct", type: "句型搭配", show: "Please ______ your request to the IT department. / 填入：profit", ans: false, feedback: "應填入 direct。" },
+
+    // 216. profit (辨析: False / 句型: True)
+    { id: "profit", type: "單字辨析", word: "increase company <u><b>profits</b></u>", show: "尋求", ans: false, feedback: "profit 是名詞「利潤」。" },
+    { id: "profit", type: "句型搭配", show: "increase company ______ / 填入：profits", ans: true, feedback: "應填入 profits。" },
+
+    // 217. seek (辨析: True / 句型: False)
+    { id: "seek", type: "單字辨析", word: "<u><b>seek</b></u> interns for the summer", show: "尋求", ans: true, feedback: "seek 是動詞「尋求」。" },
+    { id: "seek", type: "句型搭配", show: "______ interns for the summer / 填入：entry", ans: false, feedback: "應填入 seek。" },
+
+    // 218. entry (辨析: False / 句型: True)
+    { id: "entry", type: "單字辨析", word: "the winning <u><b>entry</b></u>", show: "聲稱權利", ans: false, feedback: "entry 是名詞「參賽(作品); 入場」。" },
+    { id: "entry", type: "句型搭配", show: "the winning ______ / 填入：entry", ans: true, feedback: "應填入 entry。" },
+
+    // 219. claim (辨析: True / 句型: False)
+    { id: "claim", type: "單字辨析", word: "file a <u><b>claim</b></u> for lost luggage", show: "聲稱權利", ans: true, feedback: "claim 是名詞「聲稱權利」。" },
+    { id: "claim", type: "句型搭配", show: "file a ______ for lost luggage / 填入：expand", ans: false, feedback: "應填入 claim。" },
+
+    // 220. crew (辨析: False / 句型: True)
+    { id: "crew", type: "單字辨析", word: "the maintenance <u><b>crew</b></u>", show: "需求", ans: false, feedback: "crew 是名詞「團體、組;全體機員」。" },
+    { id: "crew", type: "句型搭配", show: "the maintenance ______ / 填入：crew", ans: true, feedback: "應填入 crew。" },
+
+    // 221. demand (辨析: True / 句型: False)
+    { id: "demand", type: "單字辨析", word: "meet customer <u><b>demand</b></u>", show: "需求", ans: true, feedback: "demand 是名詞「需求」。" },
+    { id: "demand", type: "句型搭配", show: "meet customer ______ / 填入：satisfied", ans: false, feedback: "應填入 demand。" },
+
+    // 222. figure (辨析: False / 句型: True)
+    { id: "figure", type: "單字辨析", word: "monthly sales <u><b>figures</b></u>", show: "募款;提高", ans: false, feedback: "figure 是名詞「數字」。" },
+    { id: "figure", type: "句型搭配", show: "monthly sales ______ / 填入：figures", ans: true, feedback: "應填入 figures。" },
+
+    // 223. raise (辨析: True / 句型: False)
+    { id: "raise", type: "單字辨析", word: "<u><b>raise</b></u> money for a new project", show: "募款;提高", ans: true, feedback: "raise 是動詞「募款;提高」。" },
+    { id: "raise", type: "句型搭配", show: "______ money for a new project / 填入：unable", ans: false, feedback: "應填入 raise。" },
+
+    // 224. attach (辨析: False / 句型: True)
+    { id: "attach", type: "單字辨析", word: "I have <u><b>attached</b></u> my résumé.", show: "吸引", ans: false, feedback: "attach 是動詞「附上、附加」。" },
+    { id: "attach", type: "句型搭配", show: "I have ______ my résumé. / 填入：attached", ans: true, feedback: "應填入 attached。" },
+
+    // 225. attract (辨析: True / 句型: False)
+    { id: "attract", type: "單字辨析", word: "<u><b>attract</b></u> new customers through social media", show: "吸引", ans: true, feedback: "attract 是動詞「吸引」。" },
+    { id: "attract", type: "句型搭配", show: "______ new customers through social media / 填入：expense", ans: false, feedback: "應填入 attract。" }
 ];
 
 let questions = [];
@@ -199,9 +248,36 @@ let score = 0;
 let userHistoryList = []; 
 
 function initQuiz() {
-    const shuffled = [...rawData].sort(() => 0.5 - Math.random());
-    questions = shuffled.slice(0, 5);
-    currentIndex = 0; score = 0; userHistoryList = [];
+    const groups = {};
+    rawData.forEach(item => {
+        if (!groups[item.id]) groups[item.id] = [];
+        groups[item.id].push(item);
+    });
+
+    const wordIds = Object.keys(groups);
+    const shuffledIds = wordIds.sort(() => 0.5 - Math.random()).slice(0, 5);
+
+    // 強制分配題型：每次隨機的 5 題中，兩種題型（辨析與搭配）各自至少占一半（即 2:3 或 3:2）
+    const typesToAssign = ["單字辨析", "單字辨析", "句型搭配", "句型搭配", Math.random() > 0.5 ? "單字辨析" : "句型搭配"];
+    typesToAssign.sort(() => 0.5 - Math.random());
+
+    let selectedQuestions = [];
+    shuffledIds.forEach((id, index) => {
+        const targetType = typesToAssign[index];
+        const questionOfTargetType = groups[id].find(q => q.type === targetType);
+        if (questionOfTargetType) {
+            selectedQuestions.push(questionOfTargetType);
+        } else {
+            const randomPick = groups[id][Math.floor(Math.random() * groups[id].length)];
+            selectedQuestions.push(randomPick);
+        }
+    });
+
+    questions = selectedQuestions.sort(() => 0.5 - Math.random());
+    
+    currentIndex = 0; 
+    score = 0; 
+    userHistoryList = [];
     document.getElementById('main-banner').classList.remove('compact');
     document.getElementById('intro-area').style.display = 'block';
     document.getElementById('quiz-section').style.display = 'block';
@@ -217,9 +293,11 @@ function loadQuestion() {
     document.getElementById('type-tag').innerText = q.type;
     const wordEl = document.getElementById('word');
     
+    // 徹底刷新 DOM，避免 undefined 交叉污染與單字殘留 Bug
     if (q.type === "句型搭配") {
-        wordEl.style.display = 'none';
-        document.getElementById('content').innerText = q.show;
+        wordEl.style.display = 'none'; 
+        wordEl.innerHTML = ''; 
+        document.getElementById('content').innerText = q.show; 
     } else {
         wordEl.style.display = 'block';
         wordEl.innerHTML = q.word; 
@@ -237,7 +315,13 @@ function handleAnswer(userAns) {
     document.querySelectorAll('.btn-group button').forEach(b => b.disabled = true);
     feedback.style.display = 'block';
     const isCorrect = (userAns === q.ans);
-    userHistoryList.push({ word: q.word, isCorrect: isCorrect, feedback: q.feedback });
+    
+    userHistoryList.push({ 
+        word: q.type === "句型搭配" ? "句型搭配" : q.word, 
+        isCorrect: isCorrect, 
+        feedback: q.feedback 
+    });
+    
     if (isCorrect) {
         score += 20;
         feedback.innerText = "✅ " + q.feedback;
@@ -265,11 +349,11 @@ function showResult() {
     const now = new Date();
     const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
 
-    // 使用獨立的 EP9 儲存欄位
-    let history = JSON.parse(localStorage.getItem('toeic_history_ep9')) || [];
+    // 快取紀錄載入 (EP09 專屬)
+    let history = JSON.parse(localStorage.getItem('toeic_history_ep09_v1')) || [];
     history.unshift({ score: score, time: timeStr });
     if(history.length > 5) history.pop();
-    localStorage.setItem('toeic_history_ep9', JSON.stringify(history));
+    localStorage.setItem('toeic_history_ep09_v1', JSON.stringify(history));
     renderHistoryList(history);
 
     document.getElementById('review-list').innerHTML = userHistoryList.map(item => `
@@ -296,7 +380,7 @@ function renderHistoryList(history) {
 
 function confirmClear() {
     if (confirm("確定要清除所有練習紀錄嗎？")) {
-        localStorage.removeItem('toeic_history_ep9');
+        localStorage.removeItem('toeic_history_ep09_v1');
         renderHistoryList([]);
     }
 }
